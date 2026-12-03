@@ -58,6 +58,7 @@ class BaseWorkflowExecutor(ABC):
                     finished_at=finished_at,
                 )
                 logger.info(f"Marked message_workflow_step id={mws.id} as completed for step '{self.step_name}'")
+                await step_notifier_service.notify_completed(mws.id)
 
                 # Disparar evento para que el orquestador avance al siguiente paso
                 completed_event = WorkflowStepCompletedEvent(
@@ -76,6 +77,7 @@ class BaseWorkflowExecutor(ABC):
                     error_message=str(exc),
                     error_traceback=tb,
                 )
+                await step_notifier_service.notify_failed(mws.id)
                 raise
 
     @abstractmethod
