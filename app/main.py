@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from app.core.exceptions import ModelNotFoundError
 from app.controllers.file_controller import FileController
-from app.api.endpoints import orders, messages, workflow_steps
+from app.api.endpoints import orders, messages, workflow_steps, notify, ws
 from app.middlewares.request_logger_middleware import RequestLoggerMiddleware
 
 
@@ -28,3 +28,5 @@ async def model_not_found_exception_handler(request: Request, exc: ModelNotFound
 app.include_router(orders.router, prefix="/orders", tags=["Orders"])
 app.include_router(messages.router, tags=["Messages"])
 app.include_router(workflow_steps.router, prefix="/steps", tags=["Workflow Steps"])
+app.include_router(notify.router, prefix="/notify", tags=["Notify"])
+app.include_router(ws.router, prefix="/ws", tags=["WebSocket"])

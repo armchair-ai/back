@@ -19,6 +19,19 @@ class MessageWorkflowStepRepository(BaseRepository[MessageWorkflowStep, Any]):
         )
         return result.scalars().first()
 
+    async def get_by_message_id(
+        self,
+        db: AsyncSession,
+        *,
+        message_id: int,
+    ) -> list[MessageWorkflowStep]:
+        result = await db.execute(
+            select(self.model)
+            .where(self.model.message_id == message_id)
+            .order_by(self.model.id.asc())
+        )
+        return list(result.scalars().all())
+
     async def create_step(
         self,
         db: AsyncSession,

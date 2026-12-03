@@ -15,6 +15,7 @@ from app.models.workflow_step import WorkflowStep
 from app.repositories.message_repository import message_repository
 from app.repositories.message_workflow_step_repository import message_workflow_step_repository
 from app.repositories.message_workflow_step_error_repository import message_workflow_step_error_repository
+from app.services.step_notifier_service import step_notifier_service
 from app.services.workflow_step_service import workflow_step_service
 
 logger = logging.getLogger(__name__)
@@ -44,6 +45,7 @@ class BaseWorkflowExecutor(ABC):
                 started_at=started_at,
             )
             logger.info(f"Recorded start of message_workflow_step id={mws.id} for step '{self.step_name}' (message_id={message.id})")
+            await step_notifier_service.notify_running(mws.id)
 
             try:
                 await self._execute_step(db, message=message, step=step, mws=mws)

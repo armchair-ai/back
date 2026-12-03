@@ -27,6 +27,7 @@ class WorkflowStepListItemResponse(BaseModel):
     order: int
     name: str
     label: str
+    status: str = "pending"
 
     class Config:
         from_attributes = True
